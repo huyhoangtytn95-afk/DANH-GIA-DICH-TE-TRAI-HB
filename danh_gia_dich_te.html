@@ -1,0 +1,3610 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dịch Tễ C.P">
+    <title>Đánh Giá Dịch Tễ Trại Hậu Bị - C.P Miền Bắc</title>
+    <style>
+        /* ==========================================
+           BIẾN MÀU & THIẾT LẬP CƠ BẢN (100% CSS THUẦN)
+           Tông màu xanh lá đậm chuyên nghiệp (Chăn nuôi / Nông nghiệp)
+           ========================================== */
+        :root {
+            --bg-outer: #cbd5e1;
+            --bg-app: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+
+            /* Xanh lá chủ đạo */
+            --primary: #15803d;
+            --primary-dark: #166534;
+            --primary-deep: #14532d;
+            --primary-soft: #dcfce7;
+            --primary-border: #86efac;
+
+            /* Trạng thái: Bán khách hàng */
+            --amber: #d97706;
+            --amber-dark: #b45309;
+            --amber-soft: #fef3c7;
+            --amber-border: #fcd34d;
+
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --blue-soft: #dbeafe;
+            --blue-border: #93c5fd;
+
+            /* Trạng thái: Không chuyển giống (Đỏ) */
+            --danger: #dc2626;
+            --danger-dark: #b91c1c;
+            --danger-soft: #fee2e2;
+            --danger-border: #fca5a5;
+
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        /* Khung ứng dụng Mobile-first */
+        .app-shell {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh;
+            background-color: var(--bg-app);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           HEADER CỐ ĐỊNH
+           ========================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(20, 83, 45, 0.25);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .header-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 1px;
+        }
+
+        .offline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .offline-badge:active {
+            background-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .offline-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+
+        .offline-dot.online {
+            background-color: #4ade80;
+            box-shadow: 0 0 6px #4ade80;
+        }
+
+        .offline-dot.syncing {
+            background-color: #facc15;
+            animation: pulseDot 1s infinite;
+        }
+
+        .offline-dot.error {
+            background-color: #fb923c;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        .header-sync-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .sync-refresh-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.15s;
+        }
+
+        .sync-refresh-btn:active {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .sync-refresh-btn.spinning svg {
+            animation: spinIcon 0.9s linear infinite;
+        }
+
+        @keyframes spinIcon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           NỘI DUNG CHÍNH & TAB
+           ========================================== */
+        .app-main {
+            flex: 1;
+            padding: 14px 14px 96px 14px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           TÌM KIẾM & BỘ LỌC (TAB 1)
+           ========================================== */
+        .search-box {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px 12px 40px;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+
+        .filter-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(21, 128, 61, 0.28);
+        }
+
+        .filter-count {
+            background: rgba(15, 23, 42, 0.08);
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 11px;
+        }
+
+        .filter-btn.active .filter-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           THẺ PHIẾU ĐÁNH GIÁ (CARD)
+           ========================================== */
+        .eval-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .eval-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s;
+        }
+
+        .eval-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .eval-farm-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .badge-proposal {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .prop-internal {
+            background-color: var(--primary-soft);
+            color: var(--primary-dark);
+            border-color: var(--primary-border);
+        }
+
+        .prop-sell {
+            background-color: var(--amber-soft);
+            color: var(--amber-dark);
+            border-color: var(--amber-border);
+        }
+
+        .prop-no {
+            background-color: var(--danger-soft);
+            color: var(--danger-dark);
+            border-color: var(--danger-border);
+        }
+
+        .eval-info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .eval-info-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .eval-info-row svg {
+            flex-shrink: 0;
+            color: var(--text-muted);
+        }
+
+        .eval-card-footer {
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tick-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .sync-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        .sync-chip.ok {
+            background-color: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-border);
+        }
+
+        .sync-chip.pending {
+            background-color: var(--amber-soft);
+            color: var(--amber-dark);
+            border: 1px solid var(--amber-border);
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+        }
+
+        .score-pill.score-high {
+            background-color: var(--primary-soft);
+            color: var(--primary-deep);
+            border-color: var(--primary-border);
+        }
+
+        .score-pill.score-mid {
+            background-color: var(--amber-soft);
+            color: var(--amber-dark);
+            border-color: var(--amber-border);
+        }
+
+        .score-pill.score-low {
+            background-color: var(--danger-soft);
+            color: var(--danger-dark);
+            border-color: var(--danger-border);
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn {
+            border: 1px solid var(--border);
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
+        .action-btn.edit:hover {
+            background-color: var(--primary-soft);
+            border-color: var(--primary-border);
+            color: var(--primary-dark);
+        }
+
+        .action-btn.export-quick {
+            color: var(--blue-dark);
+            background-color: var(--blue-soft);
+            border-color: var(--blue-border);
+        }
+
+        .action-btn.export-quick:hover {
+            background-color: #bfdbfe;
+        }
+
+        .action-btn.export-pdf {
+            color: var(--danger-dark);
+            background-color: var(--danger-soft);
+            border-color: var(--danger-border);
+        }
+
+        .action-btn.export-pdf:hover {
+            background-color: #fecaca;
+        }
+
+        .action-btn.delete {
+            color: var(--danger);
+            background-color: #fff5f5;
+            border-color: #fecaca;
+            padding: 7px 9px;
+        }
+
+        .action-btn.delete:hover {
+            background-color: var(--danger-soft);
+        }
+
+        /* Trạng thái trống */
+        .empty-state {
+            text-align: center;
+            padding: 48px 16px;
+            display: none;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        .empty-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+        }
+
+        /* ==========================================
+           FORM THÊM / SỬA PHIẾU (TAB 2)
+           ========================================== */
+        .section-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-deep);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .required-star {
+            color: var(--danger);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 92px;
+        }
+
+        /* Thanh tiến độ & Điểm trực tiếp 32 tiêu chí (STICKY) */
+        .progress-sticky {
+            position: sticky;
+            top: 66px;
+            z-index: 20;
+            background-color: #ffffff;
+            border: 1.5px solid var(--primary-border);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .live-score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 7px;
+            padding-top: 7px;
+            border-top: 1px dashed var(--border);
+            font-size: 12.5px;
+        }
+
+        .live-score-num {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--primary-deep);
+        }
+
+        .live-suggest-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        /* Thẻ tóm tắt thang điểm & quy định xếp loại */
+        .scale-legend-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--text-sub);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .scale-legend-title {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 12.5px;
+        }
+
+        .scale-legend-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .scale-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+
+        /* Danh sách 32 tiêu chí */
+        .criteria-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .criteria-item {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .criteria-item.answered {
+            background-color: #ffffff;
+            border-color: #bbf7d0;
+        }
+
+        .criteria-q {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .criteria-q-text {
+            flex: 1;
+        }
+
+        .risk-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .risk-tag.critical {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .risk-tag.high {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .criteria-earned-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 7px;
+            background-color: #e2e8f0;
+            color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .criteria-item.answered .criteria-earned-badge {
+            background-color: var(--primary-soft);
+            color: var(--primary-deep);
+        }
+
+        .criteria-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background-color: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .criteria-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-option {
+            flex: 1 1 auto;
+            min-width: 95px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .pill-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .pill-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px 10px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background-color: #ffffff;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.25;
+            transition: all 0.15s;
+            user-select: none;
+        }
+
+        .pill-pts {
+            font-size: 10.5px;
+            font-weight: 700;
+            opacity: 0.78;
+            margin-top: 2px;
+        }
+
+        .pill-option input:checked + .pill-label {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+        }
+
+        .pill-option input:checked + .pill-label .pill-pts {
+            opacity: 0.95;
+        }
+
+        /* Chọn Đề xuất */
+        .proposal-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .proposal-option {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .proposal-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .proposal-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background-color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-sub);
+            transition: all 0.15s;
+        }
+
+        .proposal-rule-hint {
+            font-size: 11.5px;
+            font-weight: 700;
+            opacity: 0.85;
+            margin-left: 6px;
+        }
+
+        .proposal-option input:checked + .proposal-box.p-internal {
+            background-color: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-deep);
+        }
+
+        .proposal-option input:checked + .proposal-box.p-sell {
+            background-color: var(--amber-soft);
+            border-color: var(--amber);
+            color: var(--amber-dark);
+        }
+
+        .proposal-option input:checked + .proposal-box.p-no {
+            background-color: var(--danger-soft);
+            border-color: var(--danger);
+            color: var(--danger-dark);
+        }
+
+        /* Khung điểm tổng kết ở Phần C */
+        .score-summary-card {
+            border-radius: 14px;
+            padding: 13px 14px;
+            border: 1.5px solid var(--border);
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .score-summary-card.score-high {
+            background-color: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-deep);
+        }
+
+        .score-summary-card.score-mid {
+            background-color: var(--amber-soft);
+            border-color: var(--amber);
+            color: var(--amber-dark);
+        }
+
+        .score-summary-card.score-low {
+            background-color: var(--danger-soft);
+            border-color: var(--danger);
+            color: var(--danger-dark);
+        }
+
+        .score-big-val {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        /* Nút bấm chung */
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            flex: 1;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s, background-color 0.15s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(21, 128, 61, 0.32);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-blue:hover {
+            background-color: var(--blue-dark);
+        }
+
+        .btn-pdf {
+            background-color: var(--danger);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-pdf:hover {
+            background-color: var(--danger-dark);
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: #f8fafc;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==========================================
+           TAB 3: XEM NHANH PHIẾU DỌC
+           ========================================== */
+        .chart-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .chart-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .chart-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .preview-scroll {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .preview-table th,
+        .preview-table td {
+            border-bottom: 1px solid var(--border-light);
+            padding: 9px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .preview-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .preview-table thead th {
+            background-color: #f0fdf4;
+            color: var(--primary-deep);
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--primary-border);
+        }
+
+        .preview-table td.col-stt {
+            width: 34px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .preview-table td.col-res {
+            width: 28%;
+            font-weight: 700;
+            color: var(--primary-deep);
+        }
+
+        .preview-table td.col-pts {
+            width: 52px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-sub);
+            white-space: nowrap;
+        }
+
+        .preview-meta-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .preview-footer-box {
+            margin-top: 12px;
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .preview-note-text {
+            white-space: pre-line;
+            color: var(--text-sub);
+            margin-top: 3px;
+        }
+
+        .preview-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        /* ==========================================
+           BOTTOM NAVIGATION BAR
+           ========================================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            padding: 8px 18px 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 40;
+        }
+
+        .nav-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-add-wrap {
+            margin-top: -26px;
+        }
+
+        .nav-add-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #16a34a, var(--primary-deep));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(21, 128, 61, 0.38);
+            transition: transform 0.12s;
+        }
+
+        .nav-btn:active .nav-add-circle {
+            transform: scale(0.93);
+        }
+
+        /* ==========================================
+           MODAL XÁC NHẬN XÓA & TOAST
+           ========================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-card);
+            border-radius: 22px;
+            max-width: 340px;
+            width: 100%;
+            padding: 22px 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .modal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background-color: var(--danger-soft);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 6px;
+            margin-bottom: 18px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            width: 92%;
+            max-width: 460px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Thông báo Toast -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Header cố định -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="header-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div style="min-width: 0;">
+                    <h1 id="header-title" class="header-title">Đánh Giá Dịch Tễ</h1>
+                    <p id="header-subtitle" class="header-sub">Di truyền giống heo C.P Miền Bắc</p>
+                </div>
+            </div>
+            <div class="header-sync-group">
+                <button type="button" id="sync-refresh-btn" class="sync-refresh-btn hidden" title="Đồng bộ dữ liệu ngay" aria-label="Đồng bộ">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+                <button type="button" id="sync-status-btn" class="offline-badge" title="Cài đặt lưu &amp; đồng bộ SharePoint / Cloud">
+                    <span id="sync-dot" class="offline-dot"></span>
+                    <span id="sync-label">Offline</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Nội dung chính -->
+        <main class="app-main">
+            <!-- ================= TAB 1: TRANG CHỦ ================= -->
+            <section id="tab-home" class="tab-panel active">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Tìm tên trại, địa chỉ, nguồn heo...">
+                </div>
+
+                <!-- Bộ lọc trạng thái theo Đề xuất -->
+                <div class="filter-row" id="proposal-filters">
+                    <button class="filter-btn active" data-filter="all">
+                        Tất cả <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Chuyển giống nội bộ">
+                        Chuyển giống nội bộ <span class="filter-count" id="count-internal">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Bán khách hàng">
+                        Bán khách hàng <span class="filter-count" id="count-sell">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="Không chuyển giống">
+                        Không chuyển giống <span class="filter-count" id="count-no">0</span>
+                    </button>
+                </div>
+
+                <!-- Danh sách thẻ phiếu đánh giá -->
+                <div id="eval-list" class="eval-list"></div>
+
+                <!-- Trạng thái trống -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p style="font-weight: 700; font-size: 15px; color: var(--text-main);">Chưa có phiếu đánh giá nào</p>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Bấm nút (+) bên dưới để tạo phiếu đánh giá dịch tễ mới.</p>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: THÊM MỚI / CHỈNH SỬA ================= -->
+            <section id="tab-form" class="tab-panel">
+                <form id="eval-form" novalidate>
+                    <input type="hidden" id="eval-id">
+
+                    <!-- PHẦN A: THÔNG TIN CHUNG -->
+                    <div class="section-card">
+                        <div class="section-heading">
+                            <div class="section-title">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                                Phần A: Thông tin chung
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label for="farm-name" class="field-label">Tên trại / Chủ trại <span class="required-star">*</span></label>
+                                <input type="text" id="farm-name" class="form-control" required placeholder="Nhập tên trại hoặc chủ trại">
+                            </div>
+
+                            <div>
+                                <label for="farm-address" class="field-label">Địa chỉ</label>
+                                <input type="text" id="farm-address" class="form-control" placeholder="VD: Xã, Huyện, Tỉnh...">
+                            </div>
+
+                            <div class="form-row-2">
+                                <div>
+                                    <label for="eval-date" class="field-label">Ngày đánh giá</label>
+                                    <input type="date" id="eval-date" class="form-control" required>
+                                </div>
+                                <div>
+                                    <label for="barn-workers" class="field-label">Số chuồng / Công nhân</label>
+                                    <input type="text" id="barn-workers" class="form-control" placeholder="VD: 03">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div>
+                                    <label for="pig-source" class="field-label">Nguồn heo trại nái</label>
+                                    <input type="text" id="pig-source" class="form-control" placeholder="VD: Ngọc HB">
+                                </div>
+                                <div>
+                                    <label for="evaluator" class="field-label">Người đánh giá</label>
+                                    <input type="text" id="evaluator" class="form-control" placeholder="Bộ phận chuyển giống">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THANH TIẾN ĐỘ & ĐIỂM TRỰC TIẾP 32 TIÊU CHÍ (STICKY) -->
+                    <div class="progress-sticky">
+                        <div class="progress-top">
+                            <span>Phần B: Bảng kiểm 32 tiêu chí ATSH</span>
+                            <span id="criteria-progress-text">Đã tick: 0/32</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="criteria-progress-bar" class="progress-fill"></div>
+                        </div>
+                        <div class="live-score-row">
+                            <span>Điểm đạt: <span id="live-score-value" class="live-score-num">0/100 điểm</span></span>
+                            <span id="live-suggest-badge" class="live-suggest-tag prop-no">Không chuyển giống</span>
+                        </div>
+                    </div>
+
+                    <!-- PHẦN B: DANH SÁCH 32 TIÊU CHÍ -->
+                    <div class="section-card">
+                        <div class="scale-legend-box">
+                            <div class="scale-legend-title">Thang điểm An toàn sinh học 100 điểm (Trọng số theo mức độ rủi ro dịch tễ):</div>
+                            <div class="scale-legend-badges">
+                                <span class="scale-chip prop-internal">≥ 80đ: Chuyển giống nội bộ</span>
+                                <span class="scale-chip prop-sell">60 – 79đ: Bán khách hàng</span>
+                                <span class="scale-chip prop-no">&lt; 60đ: Không chuyển giống</span>
+                            </div>
+                        </div>
+                        <div id="criteria-container" class="criteria-list"></div>
+                    </div>
+
+                    <!-- PHẦN C: ĐỀ XUẤT & GHI CHÚ -->
+                    <div class="section-card">
+                        <div class="section-heading">
+                            <div class="section-title">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                                Phần C: Kết quả chấm điểm &amp; Đề xuất
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <!-- Tổng điểm & Xếp loại đề xuất tự động -->
+                            <div id="summary-score-card" class="score-summary-card score-low">
+                                <div>
+                                    <div style="font-size: 12px; font-weight: 700; opacity: 0.85;">TỔNG ĐIỂM AN TOÀN SINH HỌC</div>
+                                    <div id="summary-suggest-text" style="font-size: 13.5px; font-weight: 800; margin-top: 3px;">Gợi ý: Không chuyển giống (&lt; 60 điểm)</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div id="summary-score-big" class="score-big-val">0</div>
+                                    <div style="font-size: 11px; font-weight: 700; opacity: 0.85;">/ 100 điểm</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                                    <label class="field-label" style="margin-bottom: 0;">Kết luận đề xuất <span class="required-star">*</span></label>
+                                    <button type="button" id="apply-suggest-btn" style="border: none; background: var(--primary-soft); color: var(--primary-deep); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer;">
+                                        Áp dụng theo điểm
+                                    </button>
+                                </div>
+                                <div class="proposal-grid">
+                                    <label class="proposal-option">
+                                        <input type="radio" name="proposal" value="Chuyển giống nội bộ" required>
+                                        <div class="proposal-box p-internal">
+                                            <span>Chuyển giống nội bộ <span class="proposal-rule-hint">(≥ 80đ)</span></span>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        </div>
+                                    </label>
+                                    <label class="proposal-option">
+                                        <input type="radio" name="proposal" value="Bán khách hàng">
+                                        <div class="proposal-box p-sell">
+                                            <span>Bán khách hàng <span class="proposal-rule-hint">(≥ 60đ)</span></span>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        </div>
+                                    </label>
+                                    <label class="proposal-option">
+                                        <input type="radio" name="proposal" value="Không chuyển giống">
+                                        <div class="proposal-box p-no">
+                                            <span>Không chuyển giống <span class="proposal-rule-hint">(&lt; 60đ)</span></span>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="eval-notes" class="field-label">Ghi chú thực địa</label>
+                                <textarea id="eval-notes" class="form-control" placeholder="Nhập các ghi chú về vị trí trại, công nhân, tường rào, nguy cơ dịch tễ..."></textarea>
+                            </div>
+
+                            <div>
+                                <label for="engineer-opinion" class="field-label">Ý kiến của kỹ sư</label>
+                                <textarea id="engineer-opinion" class="form-control" style="min-height: 70px;" placeholder="VD: Kỹ sư đồng ý với đánh giá trên"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Hủy</button>
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Lưu phiếu đánh giá
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ================= TAB 3: XEM NHANH PHIẾU DỌC ================= -->
+            <section id="tab-report" class="tab-panel">
+                <!-- Chọn trại -->
+                <div class="chart-card" style="margin-bottom: 12px;">
+                    <label for="report-farm-select" class="field-label" style="color: var(--primary-deep);">Chọn trại để xem nhanh phiếu dọc:</label>
+                    <select id="report-farm-select" class="form-control"></select>
+                </div>
+
+                <!-- Trạng thái trống khi chưa có phiếu -->
+                <div id="report-empty-state" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <p style="font-weight: 700; font-size: 15px; color: var(--text-main);">Chưa có phiếu đánh giá nào</p>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Hãy thêm phiếu mới để xem nhanh phiếu dọc tại đây.</p>
+                </div>
+
+                <!-- Bảng Xem nhanh phiếu dọc -->
+                <div class="chart-card" id="vertical-preview-card">
+                    <div class="chart-header">
+                        <h2 class="chart-title" style="color: var(--primary-deep);">Xem nhanh phiếu dọc</h2>
+                        <span class="chart-sub" id="preview-badge">Chuẩn in A4</span>
+                    </div>
+
+                    <div id="vertical-preview-meta" class="preview-meta-box"></div>
+
+                    <div class="preview-scroll">
+                        <table class="preview-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: center; width: 34px;">STT</th>
+                                    <th>Nội dung đánh giá</th>
+                                    <th style="width: 28%;">Kết quả</th>
+                                    <th style="text-align: center; width: 52px;">Điểm</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vertical-preview-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="vertical-preview-footer" class="preview-footer-box"></div>
+
+                    <div class="preview-actions-row">
+                        <button type="button" id="export-single-xls-btn" class="btn btn-blue" style="padding: 12px 10px; font-size: 13.5px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Xuất Excel
+                        </button>
+                        <button type="button" id="export-single-pdf-btn" class="btn btn-pdf" style="padding: 12px 10px; font-size: 13.5px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            Xuất PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Thanh điều hướng dưới đáy (Bottom Navigation Bar) -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Trang chủ</span>
+            </button>
+
+            <button class="nav-btn nav-add-wrap" data-tab="form">
+                <div class="nav-add-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </div>
+                <span style="margin-top: 2px;">Thêm mới</span>
+            </button>
+
+            <button class="nav-btn" data-tab="report">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Báo cáo</span>
+            </button>
+        </nav>
+
+        <!-- Modal xác nhận xóa -->
+        <div id="delete-modal" class="modal-backdrop">
+            <div class="modal-card">
+                <div class="modal-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </div>
+                <h3 class="modal-title">Xóa phiếu đánh giá?</h3>
+                <p id="delete-farm-name" class="modal-desc"></p>
+                <div class="modal-actions">
+                    <button id="cancel-delete-btn" class="btn btn-secondary">Hủy</button>
+                    <button id="confirm-delete-btn" class="btn btn-danger">Xóa ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Cài đặt Lưu & Đồng bộ SharePoint (Microsoft 365) / Cloud -->
+        <div id="sync-modal" class="modal-backdrop">
+            <div class="modal-card" style="max-width: 400px; text-align: left;">
+                <h3 class="modal-title" style="color: var(--primary-deep); margin-bottom: 6px;">Kết nối SharePoint (Microsoft 365)</h3>
+                <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px;">
+                    Dán đường link <strong>HTTP URL của Power Automate (SharePoint)</strong> (hoặc Google Apps Script) để tự động đẩy Phiếu đánh giá dịch tễ, Tổng điểm ATSH &amp; Chi tiết 32 tiêu chí lên SharePoint công ty. Khi mất sóng ngoài trại, phiếu vẫn lưu an toàn trên điện thoại.
+                </p>
+
+                <div style="margin-bottom: 10px;">
+                    <label for="sheet-url-input" class="field-label">Link đồng bộ (SharePoint / Power Automate):</label>
+                    <input type="url" id="sheet-url-input" class="form-control" placeholder="https://...logic.azure.com/... hoặc api.powerplatform.com/...">
+                </div>
+
+                <div id="sync-modal-status" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;"></div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" id="save-sync-url-btn" class="btn btn-primary" style="padding: 12px; font-size: 14px;">
+                        Lưu link kết nối
+                    </button>
+                    <button type="button" id="push-all-sync-btn" class="btn btn-blue" style="padding: 11px; font-size: 13px;">
+                        Đẩy các phiếu chưa đồng bộ lên SharePoint
+                    </button>
+                    <div class="modal-actions" style="margin-top: 2px;">
+                        <button type="button" id="clear-sync-url-btn" class="btn btn-outline" style="padding: 10px; font-size: 13px; color: var(--danger);">Dùng Offline</button>
+                        <button type="button" id="close-sync-modal-btn" class="btn btn-secondary" style="padding: 10px; font-size: 13px;">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CẤU HÌNH ĐỒNG BỘ SHAREPOINT / POWER AUTOMATE
+        // Dán HTTP URL của Power Automate vào đây để cả nhóm tự động kết nối
+        // ==========================================
+        const DEFAULT_SYNC_URL = '';
+        const SYNC_URL_STORAGE_KEY = 'cp_dich_te_sheet_url_v1';
+
+        // ==========================================
+        // DANH SÁCH 32 TIÊU CHÍ + TRỌNG SỐ AN TOÀN SINH HỌC (TỔNG = 100 ĐIỂM)
+        // ==========================================
+        const STORAGE_KEY = 'cp_dich_te_evaluations_v1';
+
+        const CRITERIA_LIST = [
+            { id: 1, risk: 'high', text: 'Trại có gần trang trại chăn nuôi xung quanh không?', maxPts: 4, options: [
+                { label: 'Không', pts: 4 },
+                { label: 'Gần trại của CP', pts: 2.5 },
+                { label: 'Gần trại công ty khác', pts: 0 }
+            ]},
+            { id: 2, risk: 'critical', text: 'Trại có sử dụng nguồn nước giao lưu không?', maxPts: 4, options: [
+                { label: 'Không', pts: 4 },
+                { label: 'Có', pts: 0 }
+            ]},
+            { id: 3, risk: 'critical', text: 'Trại có tường rào bao quanh không?', maxPts: 5, options: [
+                { label: 'Có', pts: 5 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 4, risk: 'normal', text: 'Trại có tường rào ngăn cách các khu không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 5, risk: 'normal', text: 'Trại có hố vôi không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 6, risk: 'critical', text: 'Nhà sát trùng cổng trại có hoạt động không?', maxPts: 5, options: [
+                { label: 'Hoạt động tốt', pts: 5 },
+                { label: 'Hoạt động kém hiệu quả', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 7, risk: 'normal', text: 'Tủ UV cổng trại có hoạt động không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 8, risk: 'normal', text: 'Trại có cồn sát trùng và dép đi trong trại không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 9, risk: 'normal', text: 'Máy sát trùng cổng trại có hoạt động không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 10, risk: 'high', text: 'Trại có quần áo cách ly không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 11, risk: 'high', text: 'Trại có quần áo lái xe bắt heo không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 12, risk: 'high', text: 'Xe ra vào trại có phun sát trùng không?', maxPts: 4, options: [
+                { label: 'Có', pts: 4 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 13, risk: 'high', text: 'Thực phẩm trong trại chủ yếu tự cung cấp không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 14, risk: 'normal', text: 'Động vật khác có được nuôi nhốt không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 15, risk: 'critical', text: 'Nhà sát trùng chăn nuôi có hoạt động không?', maxPts: 5, options: [
+                { label: 'Có', pts: 5 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 16, risk: 'high', text: 'Trại có quần áo, ủng sử dụng trong khu chăn nuôi không?', maxPts: 4, options: [
+                { label: 'Có', pts: 4 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 17, risk: 'normal', text: 'Trại có sử dụng nước giếng không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 18, risk: 'high', text: 'Lưới chống ruồi có hoạt động hiệu quả không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 19, risk: 'high', text: 'Lưới chống chuột có hoạt động hiệu quả không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 20, risk: 'normal', text: 'Kho cám có bóng UV không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 21, risk: 'high', text: 'Bốc cám vào trang trại', maxPts: 3, options: [
+                { label: 'Công nhân trại', pts: 3 },
+                { label: 'Người ngoài trại', pts: 0 }
+            ]},
+            { id: 22, risk: 'normal', text: 'Kho cám có được rắc vôi định kỳ không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 23, risk: 'normal', text: 'Trại có rắc vôi theo lịch không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 24, risk: 'normal', text: 'Trại có được phun sát trùng theo lịch không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 25, risk: 'critical', text: 'Công nhân sinh hoạt tại trại hay đi về trong ngày?', maxPts: 6, options: [
+                { label: 'Ở tại trại', pts: 6 },
+                { label: 'Đi về hàng ngày', pts: 0 }
+            ]},
+            { id: 26, risk: 'normal', text: 'Khu vực cân heo nằm ở đâu?', maxPts: 2, options: [
+                { label: 'Sau quạt', pts: 2 },
+                { label: 'Trước giàn mát', pts: 0.5 }
+            ]},
+            { id: 27, risk: 'high', text: 'Trại có sử dụng nước giếng khoan tắm heo không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 28, risk: 'high', text: 'Quản lý người ra vào trại?', maxPts: 4, options: [
+                { label: 'Chặt chẽ', pts: 4 },
+                { label: 'Lỏng lẻo', pts: 0 }
+            ]},
+            { id: 29, risk: 'normal', text: 'Chủ trại có ăn nghỉ và sinh hoạt tại trại không?', maxPts: 2, options: [
+                { label: 'Có', pts: 2 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 30, risk: 'normal', text: 'Chủ trại có trực tiếp làm việc trong chuồng heo không?', maxPts: 2, options: [
+                { label: 'Không', pts: 2 },
+                { label: 'Có', pts: 0.5 }
+            ]},
+            { id: 31, risk: 'high', text: 'Trại hậu bị có lấy hạch heo chết từ tuần tuổi 20 không?', maxPts: 4, options: [
+                { label: 'Có', pts: 4 },
+                { label: 'Không', pts: 0 }
+            ]},
+            { id: 32, risk: 'normal', text: 'Kỹ sư có ở trại cùng tham gia hỗ trợ chuyển giống không?', maxPts: 3, options: [
+                { label: 'Có', pts: 3 },
+                { label: 'Không', pts: 0 }
+            ]}
+        ];
+
+        const TOTAL_MAX_POINTS = CRITERIA_LIST.reduce((sum, c) => sum + c.maxPts, 0); // = 100 điểm
+
+        function fmtPts(n) {
+            return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10);
+        }
+
+        function getOptionPoints(criterionId, answerLabel) {
+            if (!answerLabel) return 0;
+            const c = CRITERIA_LIST.find(item => item.id === Number(criterionId));
+            if (!c) return 0;
+            const opt = c.options.find(o => o.label === answerLabel);
+            return opt ? opt.pts : 0;
+        }
+
+        function computeEvaluationScore(answers) {
+            let earned = 0;
+            let answered = 0;
+            CRITERIA_LIST.forEach(c => {
+                const ans = answers ? answers[c.id] : '';
+                if (ans) {
+                    answered++;
+                    earned += getOptionPoints(c.id, ans);
+                }
+            });
+            const score = Math.round((earned / TOTAL_MAX_POINTS) * 1000) / 10;
+            let suggestedProposal = 'Không chuyển giống';
+            let tierClass = 'score-low';
+            let propClass = 'prop-no';
+
+            if (score >= 80) {
+                suggestedProposal = 'Chuyển giống nội bộ';
+                tierClass = 'score-high';
+                propClass = 'prop-internal';
+            } else if (score >= 60) {
+                suggestedProposal = 'Bán khách hàng';
+                tierClass = 'score-mid';
+                propClass = 'prop-sell';
+            }
+
+            return {
+                earned: Math.round(earned * 10) / 10,
+                max: TOTAL_MAX_POINTS,
+                score,
+                answered,
+                suggestedProposal,
+                tierClass,
+                propClass
+            };
+        }
+
+        function getSampleData() {
+            return [];
+        }
+
+        let evaluations = [];
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let pendingDeleteId = null;
+        let isSyncing = false;
+        let userOverrodeProposal = false;
+
+        // ==========================================
+        // HÀM TIỆN ÍCH CƠ BẢN
+        // ==========================================
+        function getTodayStr(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '—';
+            const str = String(dateStr).trim();
+            if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+                const [y, m, d] = str.slice(0, 10).split('-');
+                return `${d}/${m}/${y}`;
+            }
+            return str;
+        }
+
+        function escapeHTML(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw === null) {
+                    evaluations = getSampleData();
+                    saveData();
+                } else {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        const cleaned = parsed.filter(item => item && item.id !== 'sample-lcc-2026');
+                        evaluations = cleaned;
+                        if (cleaned.length !== parsed.length) {
+                            saveData();
+                        }
+                    } else {
+                        evaluations = [];
+                    }
+                }
+            } catch (err) {
+                evaluations = [];
+            }
+        }
+
+        function saveData() {
+            try {
+                const json = JSON.stringify(evaluations);
+                localStorage.setItem(STORAGE_KEY, json);
+                if (!localStorage.getItem(STORAGE_KEY)) {
+                    showToast('Trình duyệt đang chặn lưu dữ liệu! Hãy mở bằng Safari/Chrome thường.', 'error');
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                showToast('Không thể lưu dữ liệu (tắt chế độ ẩn danh hoặc mở ngoài Zalo)', 'error');
+                return false;
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type === 'error' ? 'error' : ''}`;
+            el.textContent = message;
+            container.appendChild(el);
+
+            requestAnimationFrame(() => el.classList.add('show'));
+            setTimeout(() => {
+                el.classList.remove('show');
+                setTimeout(() => el.remove(), 260);
+            }, 2500);
+        }
+
+        // ==========================================
+        // ĐỒNG BỘ SHAREPOINT (POWER AUTOMATE) HOẶC GOOGLE SHEETS
+        // ==========================================
+        function getSyncUrl() {
+            const saved = localStorage.getItem(SYNC_URL_STORAGE_KEY);
+            if (saved !== null) return saved.trim();
+            return DEFAULT_SYNC_URL.trim();
+        }
+
+        function getSyncProvider(url) {
+            if (!url) return 'offline';
+            const lower = url.toLowerCase();
+            if (lower.includes('script.google.com')) return 'google';
+            return 'sharepoint';
+        }
+
+        function updateSyncUI(state) {
+            const url = getSyncUrl();
+            const provider = getSyncProvider(url);
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            const refreshBtn = document.getElementById('sync-refresh-btn');
+
+            if (!url) {
+                dot.className = 'offline-dot';
+                label.textContent = 'Offline';
+                refreshBtn.classList.add('hidden');
+                refreshBtn.classList.remove('spinning');
+                return;
+            }
+
+            refreshBtn.classList.remove('hidden');
+            const providerLabel = provider === 'google' ? 'Google Sheets' : 'SharePoint';
+
+            if (state === 'syncing') {
+                dot.className = 'offline-dot syncing';
+                label.textContent = 'Đang gửi...';
+                refreshBtn.classList.add('spinning');
+            } else if (state === 'error') {
+                dot.className = 'offline-dot error';
+                label.textContent = 'Chờ mạng';
+                refreshBtn.classList.remove('spinning');
+            } else {
+                dot.className = 'offline-dot online';
+                label.textContent = providerLabel;
+                refreshBtn.classList.remove('spinning');
+            }
+        }
+
+        function buildCloudRecord(rec) {
+            const sc = computeEvaluationScore(rec.answers);
+            const criteriaDetails = CRITERIA_LIST.map(c => {
+                const ans = (rec.answers && rec.answers[c.id]) ? String(rec.answers[c.id]) : '';
+                const pts = ans ? getOptionPoints(c.id, ans) : 0;
+                return {
+                    stt: c.id,
+                    question: c.text,
+                    answer: ans,
+                    points: pts,
+                    maxPoints: c.maxPts
+                };
+            });
+            return {
+                ...rec,
+                totalScore: sc.score,
+                answeredCount: sc.answered,
+                suggestedProposal: sc.suggestedProposal,
+                criteriaDetails
+            };
+        }
+
+        async function syncFromCloud(silent = false) {
+            const url = getSyncUrl();
+            if (!url || isSyncing) return;
+            const provider = getSyncProvider(url);
+
+            if (provider === 'sharepoint') {
+                const pending = evaluations.filter(e => !e.synced);
+                if (pending.length === 0) {
+                    updateSyncUI('online');
+                    if (!silent) showToast('Tất cả phiếu đánh giá đã được đồng bộ lên SharePoint');
+                    return;
+                }
+                await pushPendingToCloud(false);
+                return;
+            }
+
+            isSyncing = true;
+            updateSyncUI('syncing');
+            try {
+                const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const json = await res.json();
+                if (json && json.status === 'ok' && Array.isArray(json.data)) {
+                    if (json.data.length > 0) {
+                        evaluations = json.data.map(item => ({ ...item, synced: true }));
+                        saveData();
+                        renderList();
+                        if (document.getElementById('tab-report').classList.contains('active')) {
+                            renderReport();
+                        }
+                    }
+                    updateSyncUI('online');
+                    if (!silent) {
+                        showToast(json.data.length > 0
+                            ? `Đã đồng bộ ${json.data.length} phiếu từ Google Sheets`
+                            : 'Đã kết nối Google Sheets (bảng hiện đang trống)');
+                    }
+                } else {
+                    throw new Error((json && json.message) || 'Phản hồi không hợp lệ');
+                }
+            } catch (err) {
+                console.error('Lỗi tải dữ liệu:', err);
+                updateSyncUI('error');
+                if (!silent) showToast('Không thể kết nối máy chủ (đang dùng bản Offline trên máy)', 'error');
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        async function pushActionToCloud(payload, silentToast = false) {
+            const url = getSyncUrl();
+            if (!url) return false;
+            const provider = getSyncProvider(url);
+            const providerName = provider === 'google' ? 'Google Sheets' : 'SharePoint';
+
+            const finalPayload = payload.record
+                ? { ...payload, record: buildCloudRecord(payload.record) }
+                : payload;
+
+            updateSyncUI('syncing');
+            try {
+                const headers = provider === 'google'
+                    ? { 'Content-Type': 'text/plain;charset=utf-8' }
+                    : { 'Content-Type': 'application/json' };
+
+                const res = await fetch(url, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers,
+                    body: JSON.stringify(finalPayload)
+                });
+
+                if (provider === 'sharepoint') {
+                    if (res.ok || res.status === 202) {
+                        updateSyncUI('online');
+                        if (!silentToast && payload.action === 'save') {
+                            showToast('Đã đồng bộ phiếu đánh giá lên SharePoint');
+                        }
+                        return true;
+                    }
+                    throw new Error(`HTTP ${res.status}`);
+                } else {
+                    const json = await res.json();
+                    if (json && json.status === 'ok') {
+                        updateSyncUI('online');
+                        return true;
+                    }
+                    throw new Error((json && json.message) || 'Lỗi ghi dữ liệu');
+                }
+            } catch (err) {
+                console.error(`Lỗi đẩy ${providerName}:`, err);
+                updateSyncUI('error');
+                if (!silentToast) {
+                    showToast(`Đã lưu trên điện thoại (chưa đẩy được lên ${providerName} do mất mạng)`, 'error');
+                }
+                return false;
+            }
+        }
+
+        async function pushPendingToCloud(pushAll = false) {
+            const url = getSyncUrl();
+            if (!url) {
+                showToast('Vui lòng dán Link SharePoint (Power Automate) trước', 'error');
+                return;
+            }
+            const targets = pushAll ? evaluations : evaluations.filter(e => !e.synced);
+            if (targets.length === 0) {
+                showToast('Không có phiếu đánh giá nào cần đẩy lên', 'error');
+                return;
+            }
+
+            const providerName = getSyncProvider(url) === 'google' ? 'Google Sheets' : 'SharePoint';
+            isSyncing = true;
+            updateSyncUI('syncing');
+            let okCount = 0;
+
+            for (const rec of targets) {
+                const ok = await pushActionToCloud({ action: 'save', record: rec }, true);
+                if (ok) {
+                    rec.synced = true;
+                    okCount++;
+                }
+            }
+
+            isSyncing = false;
+            saveData();
+            renderList();
+
+            if (okCount === targets.length) {
+                updateSyncUI('online');
+                showToast(`Đã đẩy thành công ${okCount} phiếu lên ${providerName}`);
+            } else {
+                updateSyncUI('error');
+                showToast(`Đã đẩy ${okCount}/${targets.length} phiếu lên ${providerName}`, 'error');
+            }
+        }
+
+        // ==========================================
+        // ĐIỀU HƯỚNG TAB
+        // ==========================================
+        const tabMeta = {
+            home: { title: 'Đánh Giá Dịch Tễ', sub: 'Di truyền giống heo C.P Miền Bắc' },
+            form: { title: 'Tạo Phiếu Đánh Giá', sub: 'Chấm điểm ATSH 32 tiêu chí trại hậu bị' },
+            report: { title: 'Xem Nhanh Phiếu Dọc', sub: 'Tra cứu nhanh chi tiết phiếu chuẩn A4' }
+        };
+
+        function switchTab(tabName, isEditing = false) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            const panel = document.getElementById(`tab-${tabName}`);
+            if (panel) panel.classList.add('active');
+
+            if (tabName === 'form' && isEditing) {
+                document.getElementById('header-title').textContent = 'Chỉnh Sửa Phiếu';
+                document.getElementById('header-subtitle').textContent = 'Cập nhật lại thông tin đánh giá dịch tễ';
+            } else if (tabMeta[tabName]) {
+                document.getElementById('header-title').textContent = tabMeta[tabName].title;
+                document.getElementById('header-subtitle').textContent = tabMeta[tabName].sub;
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === 'form') return;
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            if (tabName === 'form' && !isEditing) resetForm();
+            if (tabName === 'report') renderReport();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // TAB 1: DANH SÁCH PHIẾU ĐÁNH GIÁ
+        // ==========================================
+        function getProposalClass(proposal) {
+            if (proposal === 'Chuyển giống nội bộ') return 'prop-internal';
+            if (proposal === 'Bán khách hàng') return 'prop-sell';
+            return 'prop-no';
+        }
+
+        function updateCounts() {
+            document.getElementById('count-all').textContent = evaluations.length;
+            document.getElementById('count-internal').textContent = evaluations.filter(e => e.proposal === 'Chuyển giống nội bộ').length;
+            document.getElementById('count-sell').textContent = evaluations.filter(e => e.proposal === 'Bán khách hàng').length;
+            document.getElementById('count-no').textContent = evaluations.filter(e => e.proposal === 'Không chuyển giống').length;
+        }
+
+        function renderList() {
+            updateCounts();
+            const listEl = document.getElementById('eval-list');
+            const emptyEl = document.getElementById('empty-state');
+            const hasCloud = Boolean(getSyncUrl());
+
+            const filtered = evaluations
+                .filter(e => currentFilter === 'all' || e.proposal === currentFilter)
+                .filter(e => {
+                    if (!searchQuery) return true;
+                    const q = searchQuery.toLowerCase();
+                    return (
+                        (e.farmName && e.farmName.toLowerCase().includes(q)) ||
+                        (e.address && e.address.toLowerCase().includes(q)) ||
+                        (e.pigSource && e.pigSource.toLowerCase().includes(q)) ||
+                        (e.evaluator && e.evaluator.toLowerCase().includes(q))
+                    );
+                })
+                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.createdAt || 0) - (a.createdAt || 0));
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.add('show');
+                return;
+            }
+
+            emptyEl.classList.remove('show');
+            listEl.innerHTML = filtered.map(item => {
+                const sc = computeEvaluationScore(item.answers);
+                const propCls = getProposalClass(item.proposal);
+                let syncChipHtml = '';
+                if (hasCloud) {
+                    syncChipHtml = item.synced
+                        ? '<span class="sync-chip ok">✓ Đã lưu Cloud</span>'
+                        : '<span class="sync-chip pending">⏳ Chờ đồng bộ</span>';
+                }
+
+                return `
+                <article class="eval-card">
+                    <div class="eval-card-top">
+                        <h3 class="eval-farm-name">${escapeHTML(item.farmName)}</h3>
+                        <span class="badge-proposal ${propCls}">${escapeHTML(item.proposal || 'Chưa kết luận')}</span>
+                    </div>
+
+                    <div class="eval-info-grid">
+                        ${item.address ? `
+                        <div class="eval-info-row">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>${escapeHTML(item.address)}</span>
+                        </div>` : ''}
+                        <div class="eval-info-row">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>Ngày: <strong>${formatDisplayDate(item.date)}</strong>${item.pigSource ? ` • Nguồn: <strong>${escapeHTML(item.pigSource)}</strong>` : ''}</span>
+                        </div>
+                        ${item.evaluator ? `
+                        <div class="eval-info-row">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Đánh giá: ${escapeHTML(item.evaluator)}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="eval-card-footer">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <span class="score-pill ${sc.tierClass}">
+                                ★ ${fmtPts(sc.score)}/100đ
+                            </span>
+                            <span class="tick-badge">
+                                ✓ ${sc.answered}/32
+                            </span>
+                            ${syncChipHtml}
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="action-btn export-quick" onclick="exportSingleVerticalExcel('${escapeHTML(item.id)}')" title="Xuất file Excel dọc (.xlsx)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Excel
+                            </button>
+                            <button type="button" class="action-btn export-pdf" onclick="exportSingleVerticalPDF('${escapeHTML(item.id)}')" title="Xuất file PDF dọc (.pdf)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                PDF
+                            </button>
+                            <button type="button" class="action-btn edit" onclick="editEval('${escapeHTML(item.id)}')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                Sửa
+                            </button>
+                            <button type="button" class="action-btn delete" onclick="openDeleteModal('${escapeHTML(item.id)}')" aria-label="Xóa">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // TAB 2: FORM 32 TIÊU CHÍ & CHẤM ĐIỂM TỰ ĐỘNG
+        // ==========================================
+        function buildCriteriaUI() {
+            const container = document.getElementById('criteria-container');
+            container.innerHTML = CRITERIA_LIST.map(c => {
+                const riskBadge = c.risk === 'critical'
+                    ? '<span class="risk-tag critical">Trọng yếu</span>'
+                    : (c.risk === 'high' ? '<span class="risk-tag high">Rủi ro cao</span>' : '');
+                return `
+                <div class="criteria-item" id="crit-box-${c.id}">
+                    <div class="criteria-q">
+                        <span class="criteria-num">${c.id}</span>
+                        <span class="criteria-q-text">${escapeHTML(c.text)}${riskBadge}</span>
+                        <span class="criteria-earned-badge" id="crit-pts-${c.id}">0/${fmtPts(c.maxPts)}đ</span>
+                    </div>
+                    <div class="criteria-options">
+                        ${c.options.map((opt, idx) => `
+                            <label class="pill-option">
+                                <input type="radio" name="crit_${c.id}" value="${escapeHTML(opt.label)}" id="crit_${c.id}_${idx}">
+                                <span class="pill-label">
+                                    <span>${escapeHTML(opt.label)}</span>
+                                    <span class="pill-pts">+${fmtPts(opt.pts)}đ</span>
+                                </span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+
+            container.addEventListener('change', (e) => {
+                if (e.target && e.target.type === 'radio') {
+                    updateCriteriaProgress();
+                }
+            });
+        }
+
+        function setProposalRadio(val) {
+            const radios = document.querySelectorAll('input[name="proposal"]');
+            radios.forEach(r => { r.checked = (r.value === val); });
+        }
+
+        function updateCriteriaProgress() {
+            const currentAnswers = {};
+            CRITERIA_LIST.forEach(c => {
+                const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
+                const box = document.getElementById(`crit-box-${c.id}`);
+                const ptsBadge = document.getElementById(`crit-pts-${c.id}`);
+                if (checked) {
+                    currentAnswers[c.id] = checked.value;
+                    const pts = getOptionPoints(c.id, checked.value);
+                    if (box) box.classList.add('answered');
+                    if (ptsBadge) ptsBadge.textContent = `${fmtPts(pts)}/${fmtPts(c.maxPts)}đ`;
+                } else {
+                    if (box) box.classList.remove('answered');
+                    if (ptsBadge) ptsBadge.textContent = `0/${fmtPts(c.maxPts)}đ`;
+                }
+            });
+
+            const sc = computeEvaluationScore(currentAnswers);
+            const pct = Math.round((sc.answered / CRITERIA_LIST.length) * 100);
+
+            document.getElementById('criteria-progress-text').textContent = `Đã tick: ${sc.answered}/${CRITERIA_LIST.length}`;
+            document.getElementById('criteria-progress-bar').style.width = `${pct}%`;
+
+            // Cập nhật thanh điểm trực tiếp (Sticky)
+            document.getElementById('live-score-value').textContent = `${fmtPts(sc.score)}/100 điểm`;
+            const liveBadge = document.getElementById('live-suggest-badge');
+            liveBadge.className = `live-suggest-tag ${sc.propClass}`;
+            liveBadge.textContent = sc.suggestedProposal;
+
+            // Cập nhật thẻ tổng kết Phần C
+            const summaryCard = document.getElementById('summary-score-card');
+            summaryCard.className = `score-summary-card ${sc.tierClass}`;
+            document.getElementById('summary-score-big').textContent = fmtPts(sc.score);
+            const ruleLabel = sc.score >= 80 ? '≥ 80đ' : (sc.score >= 60 ? '60 – 79.5đ' : '< 60đ');
+            document.getElementById('summary-suggest-text').textContent = `Gợi ý: ${sc.suggestedProposal} (${ruleLabel})`;
+
+            // Tự động chọn đề xuất theo điểm nếu người dùng chưa chọn đè thủ công
+            if (!userOverrodeProposal && sc.answered > 0) {
+                setProposalRadio(sc.suggestedProposal);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('eval-form').reset();
+            document.getElementById('eval-id').value = '';
+            document.getElementById('eval-date').value = getTodayStr(0);
+            userOverrodeProposal = false;
+            document.getElementById('submit-btn').innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Lưu phiếu đánh giá
+            `;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            updateCriteriaProgress();
+        }
+
+        window.editEval = function(id) {
+            const item = evaluations.find(e => e.id === id);
+            if (!item) return;
+
+            resetForm();
+            document.getElementById('eval-id').value = item.id;
+            document.getElementById('farm-name').value = item.farmName || '';
+            document.getElementById('farm-address').value = item.address || '';
+            document.getElementById('eval-date').value = item.date || getTodayStr(0);
+            document.getElementById('barn-workers').value = item.barnWorkers || '';
+            document.getElementById('pig-source').value = item.pigSource || '';
+            document.getElementById('evaluator').value = item.evaluator || '';
+            document.getElementById('eval-notes').value = item.notes || '';
+            document.getElementById('engineer-opinion').value = item.engineerOpinion || '';
+
+            if (item.answers) {
+                CRITERIA_LIST.forEach(c => {
+                    const val = item.answers[c.id];
+                    if (val) {
+                        const radios = document.querySelectorAll(`input[name="crit_${c.id}"]`);
+                        radios.forEach(r => { if (r.value === val) r.checked = true; });
+                    }
+                });
+            }
+
+            if (item.proposal) {
+                userOverrodeProposal = true;
+                setProposalRadio(item.proposal);
+            }
+
+            updateCriteriaProgress();
+            document.getElementById('submit-btn').textContent = 'Cập nhật phiếu đánh giá';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            switchTab('form', true);
+        };
+
+        document.getElementById('eval-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('eval-id').value;
+            const farmName = document.getElementById('farm-name').value.trim();
+            const address = document.getElementById('farm-address').value.trim();
+            const date = document.getElementById('eval-date').value || getTodayStr(0);
+            const barnWorkers = document.getElementById('barn-workers').value.trim();
+            const pigSource = document.getElementById('pig-source').value.trim();
+            const evaluator = document.getElementById('evaluator').value.trim();
+            const notes = document.getElementById('eval-notes').value.trim();
+            const engineerOpinion = document.getElementById('engineer-opinion').value.trim();
+
+            const proposalEl = document.querySelector('input[name="proposal"]:checked');
+            const proposal = proposalEl ? proposalEl.value : '';
+
+            if (!farmName) {
+                showToast('Vui lòng nhập Tên trại / Chủ trại', 'error');
+                const nameInput = document.getElementById('farm-name');
+                nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                nameInput.focus();
+                return;
+            }
+            if (!proposal) {
+                showToast('Vui lòng chọn Kết luận đề xuất ở Phần C', 'error');
+                const propGrid = document.querySelector('.proposal-grid');
+                if (propGrid) propGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const answers = {};
+            CRITERIA_LIST.forEach(c => {
+                const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
+                if (checked) answers[c.id] = checked.value;
+            });
+
+            const sc = computeEvaluationScore(answers);
+
+            let savedRecord = null;
+            if (id) {
+                const idx = evaluations.findIndex(item => item.id === id);
+                if (idx !== -1) {
+                    evaluations[idx] = {
+                        ...evaluations[idx],
+                        farmName, address, date, barnWorkers, pigSource,
+                        evaluator, proposal, notes, engineerOpinion, answers,
+                        totalScore: sc.score,
+                        synced: false
+                    };
+                    savedRecord = evaluations[idx];
+                    showToast(`Đã cập nhật phiếu (${fmtPts(sc.score)}/100đ - ${proposal})`);
+                }
+            } else {
+                savedRecord = {
+                    id: 'eval-' + Date.now(),
+                    farmName, address, date, barnWorkers, pigSource,
+                    evaluator, proposal, notes, engineerOpinion, answers,
+                    totalScore: sc.score,
+                    synced: false,
+                    createdAt: Date.now()
+                };
+                evaluations.unshift(savedRecord);
+                showToast(`Đã lưu phiếu (${fmtPts(sc.score)}/100đ - ${proposal})`);
+            }
+
+            saveData();
+
+            currentFilter = 'all';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === 'all');
+            });
+
+            renderList();
+            resetForm();
+            switchTab('home');
+
+            if (savedRecord && getSyncUrl()) {
+                const ok = await pushActionToCloud({ action: 'save', record: savedRecord });
+                if (ok) {
+                    const savedIdx = evaluations.findIndex(x => x.id === savedRecord.id);
+                    if (savedIdx >= 0) {
+                        evaluations[savedIdx].synced = true;
+                        saveData();
+                        renderList();
+                    }
+                }
+            }
+        });
+
+        document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+            resetForm();
+            switchTab('home');
+        });
+
+        document.querySelectorAll('input[name="proposal"]').forEach(r => {
+            r.addEventListener('change', () => {
+                userOverrodeProposal = true;
+            });
+        });
+
+        document.getElementById('apply-suggest-btn').addEventListener('click', () => {
+            const currentAnswers = {};
+            CRITERIA_LIST.forEach(c => {
+                const checked = document.querySelector(`input[name="crit_${c.id}"]:checked`);
+                if (checked) currentAnswers[c.id] = checked.value;
+            });
+            const sc = computeEvaluationScore(currentAnswers);
+            userOverrodeProposal = false;
+            setProposalRadio(sc.suggestedProposal);
+            showToast(`Đã áp dụng: ${sc.suggestedProposal} (${fmtPts(sc.score)}/100đ)`);
+        });
+
+        // ==========================================
+        // MODAL XÁC NHẬN XÓA
+        // ==========================================
+        const deleteModal = document.getElementById('delete-modal');
+
+        window.openDeleteModal = function(id) {
+            const item = evaluations.find(e => e.id === id);
+            if (!item) return;
+            pendingDeleteId = id;
+            document.getElementById('delete-farm-name').textContent = `Trại "${item.farmName}" (${formatDisplayDate(item.date)})`;
+            deleteModal.classList.add('open');
+        };
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            deleteModal.classList.remove('open');
+        }
+
+        document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', (e) => {
+            if (e.target === deleteModal) closeDeleteModal();
+        });
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+            if (!pendingDeleteId) return;
+            const deletedId = pendingDeleteId;
+            evaluations = evaluations.filter(e => e.id !== deletedId);
+            saveData();
+            if (getSyncUrl()) {
+                pushActionToCloud({ action: 'delete', id: deletedId }, true);
+            }
+            renderList();
+            if (document.getElementById('tab-report').classList.contains('active')) {
+                renderReport();
+            }
+            closeDeleteModal();
+            showToast('Đã xóa phiếu đánh giá');
+        });
+
+        // ==========================================
+        // TAB 3: XEM NHANH PHIẾU DỌC
+        // ==========================================
+        function renderReport() {
+            const selectEl = document.getElementById('report-farm-select');
+            const prevVal = selectEl.value;
+            if (evaluations.length === 0) {
+                selectEl.innerHTML = '<option value="">-- Chưa có phiếu đánh giá nào --</option>';
+            } else {
+                selectEl.innerHTML = evaluations.map(e => {
+                    const sc = computeEvaluationScore(e.answers);
+                    return `<option value="${escapeHTML(e.id)}">${escapeHTML(e.farmName)} (${formatDisplayDate(e.date)} - ${fmtPts(sc.score)}/100đ)</option>`;
+                }).join('');
+                if (prevVal && evaluations.some(e => e.id === prevVal)) {
+                    selectEl.value = prevVal;
+                }
+            }
+            renderVerticalPreview();
+        }
+
+        function renderVerticalPreview() {
+            const card = document.getElementById('vertical-preview-card');
+            const emptyEl = document.getElementById('report-empty-state');
+            const selectEl = document.getElementById('report-farm-select');
+            const item = evaluations.find(e => e.id === selectEl.value);
+
+            if (!item) {
+                card.classList.add('hidden');
+                emptyEl.classList.add('show');
+                return;
+            }
+
+            emptyEl.classList.remove('show');
+            card.classList.remove('hidden');
+
+            const sc = computeEvaluationScore(item.answers);
+
+            document.getElementById('vertical-preview-meta').innerHTML = `
+                <div><strong>Trại / Chủ trại:</strong> ${escapeHTML(item.farmName)}</div>
+                <div><strong>Địa chỉ:</strong> ${escapeHTML(item.address || '—')}</div>
+                <div><strong>Ngày:</strong> ${formatDisplayDate(item.date)} &nbsp;|&nbsp; <strong>Số chuồng/CN:</strong> ${escapeHTML(item.barnWorkers || '—')}</div>
+                <div><strong>Nguồn heo:</strong> ${escapeHTML(item.pigSource || '—')} &nbsp;|&nbsp; <strong>Người đánh giá:</strong> ${escapeHTML(item.evaluator || '—')}</div>
+                <div><strong>Tổng điểm ATSH:</strong> <span style="color: var(--primary-deep); font-weight: 800;">${fmtPts(sc.score)} / 100 điểm</span> &nbsp;(Xếp loại: ${escapeHTML(sc.suggestedProposal)})</div>
+                <div><strong>Kết luận đề xuất:</strong> <span style="color: var(--primary-deep); font-weight: 700;">${escapeHTML(item.proposal || '—')}</span></div>
+            `;
+
+            document.getElementById('vertical-preview-body').innerHTML = CRITERIA_LIST.map(c => {
+                const ans = (item.answers && item.answers[c.id]) ? item.answers[c.id] : '';
+                const pts = ans ? getOptionPoints(c.id, ans) : 0;
+                return `
+                    <tr>
+                        <td class="col-stt">${c.id}</td>
+                        <td>${escapeHTML(c.text)}</td>
+                        <td class="col-res">${escapeHTML(ans || '—')}</td>
+                        <td class="col-pts">${ans ? `${fmtPts(pts)}/${fmtPts(c.maxPts)}` : `0/${fmtPts(c.maxPts)}`}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('vertical-preview-footer').innerHTML = `
+                <div>
+                    <strong>Ghi chú thực địa:</strong>
+                    <div class="preview-note-text">${escapeHTML(item.notes || 'Không có ghi chú')}</div>
+                </div>
+                <div>
+                    <strong>Ý kiến của kỹ sư:</strong>
+                    <div class="preview-note-text">${escapeHTML(item.engineerOpinion || '—')}</div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // BỘ TẠO FILE EXCEL .XLSX THẬT (100% OFFLINE - THUẦN JS)
+        // ==========================================
+        const CRC32_TABLE = (() => {
+            const tbl = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+                let c = i;
+                for (let k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                }
+                tbl[i] = c >>> 0;
+            }
+            return tbl;
+        })();
+
+        function crc32(bytes) {
+            let crc = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+            }
+            return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function buildZipStore(files) {
+            const encoder = new TextEncoder();
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+
+            for (const f of files) {
+                const nameBytes = encoder.encode(f.name);
+                const dataBytes = typeof f.data === 'string' ? encoder.encode(f.data) : f.data;
+                const crc = crc32(dataBytes);
+                const size = dataBytes.length;
+
+                const localHeader = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(localHeader.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, 0, true);
+                lv.setUint16(12, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                localHeader.set(nameBytes, 30);
+
+                localParts.push(localHeader, dataBytes);
+
+                const cdHeader = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(cdHeader.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, 0, true);
+                cv.setUint16(14, 0, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                cdHeader.set(nameBytes, 46);
+
+                centralParts.push(cdHeader);
+                offset += localHeader.length + size;
+            }
+
+            const cdOffset = offset;
+            let cdSize = 0;
+            for (const p of centralParts) cdSize += p.length;
+
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, cdSize, true);
+            ev.setUint32(16, cdOffset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localParts, ...centralParts, eocd], {
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            });
+        }
+
+        function escapeXML(str) {
+            return String(str == null ? '' : str)
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
+
+        function colIndexToLetter(idx) {
+            let letter = '';
+            let n = idx + 1;
+            while (n > 0) {
+                const rem = (n - 1) % 26;
+                letter = String.fromCharCode(65 + rem) + letter;
+                n = Math.floor((n - 1) / 26);
+            }
+            return letter;
+        }
+
+        function createXlsxBlob(sheetName, rows, colWidths, merges) {
+            const safeSheetName = escapeXML(String(sheetName || 'DanhGia').replace(/[\\\/\?\*\[\]:]/g, '').slice(0, 31));
+
+            const colsXml = colWidths.map((w, i) =>
+                `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`
+            ).join('');
+
+            const rowsXml = rows.map((row, rIdx) => {
+                const rNum = rIdx + 1;
+                const cells = Array.isArray(row) ? row : row.cells;
+                const htAttr = (!Array.isArray(row) && row.height) ? ` ht="${row.height}" customHeight="1"` : '';
+                const cellsXml = cells.map((cell, cIdx) => {
+                    const ref = `${colIndexToLetter(cIdx)}${rNum}`;
+                    const val = (cell && typeof cell === 'object') ? cell.v : cell;
+                    const style = (cell && typeof cell === 'object' && cell.s != null) ? cell.s : 0;
+                    const strVal = val == null ? '' : String(val);
+                    if (strVal === '') {
+                        return `<c r="${ref}" s="${style}"/>`;
+                    }
+                    return `<c r="${ref}" t="inlineStr" s="${style}"><is><t xml:space="preserve">${escapeXML(strVal)}</t></is></c>`;
+                }).join('');
+                return `<row r="${rNum}"${htAttr}>${cellsXml}</row>`;
+            }).join('');
+
+            const mergesXml = (merges && merges.length > 0)
+                ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>`
+                : '';
+
+            const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+  <cols>${colsXml}</cols>
+  <sheetData>${rowsXml}</sheetData>
+  ${mergesXml}
+  <pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+  <pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+
+            const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="4">
+    <font><sz val="11"/><color rgb="FF000000"/><name val="Arial"/></font>
+    <font><b/><sz val="11"/><color rgb="FF000000"/><name val="Arial"/></font>
+    <font><b/><sz val="13"/><color rgb="FF14532D"/><name val="Arial"/></font>
+    <font><b/><sz val="11"/><color rgb="FF14532D"/><name val="Arial"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF475569"/></left>
+      <right style="thin"><color rgb="FF475569"/></right>
+      <top style="thin"><color rgb="FF475569"/></top>
+      <bottom style="thin"><color rgb="FF475569"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="10">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+            const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${safeSheetName}" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+            const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+            const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+            const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+            return buildZipStore([
+                { name: '[Content_Types].xml', data: contentTypesXml },
+                { name: '_rels/.rels', data: rootRelsXml },
+                { name: 'xl/workbook.xml', data: workbookXml },
+                { name: 'xl/_rels/workbook.xml.rels', data: workbookRelsXml },
+                { name: 'xl/styles.xml', data: stylesXml },
+                { name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+            ]);
+        }
+
+        function isMobileDevice() {
+            return /Android|iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+
+        async function exportFileSmart(blob, filename, shareTitle, successMsg) {
+            if (isMobileDevice() && navigator.share && typeof File !== 'undefined') {
+                try {
+                    const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+                    if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: shareTitle || filename,
+                            files: [file]
+                        });
+                        showToast('Đã mở bảng chia sẻ (chọn OneDrive / Teams để lưu SharePoint)');
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        return;
+                    }
+                }
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.rel = 'noopener';
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 15000);
+
+            showToast(successMsg || `Đã tải xuống: ${filename}`);
+        }
+
+        function sanitizeFileName(name) {
+            return String(name || 'trai')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '');
+        }
+
+        window.exportSingleVerticalExcel = function(id) {
+            const item = evaluations.find(e => e.id === id);
+            if (!item) {
+                showToast('Không tìm thấy dữ liệu phiếu để xuất', 'error');
+                return;
+            }
+
+            const sc = computeEvaluationScore(item.answers);
+
+            const rows = [
+                { height: 22, cells: [{ v: 'CÔNG TY CỔ PHẦN CHĂN NUÔI C.P VIỆT NAM - CHI NHÁNH NM3 TẠI HÀ NỘI', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }] },
+                { height: 20, cells: [{ v: 'BỘ PHẬN DI TRUYỀN GIỐNG HEO C.P MIỀN BẮC', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }] },
+                { height: 28, cells: [{ v: 'PHIẾU ĐÁNH GIÁ DỊCH TỄ TRẠI HẬU BỊ GIỐNG', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }] },
+                { height: 10, cells: ['', '', '', ''] },
+                { height: 24, cells: [{ v: 'I. THÔNG TIN CHUNG', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }] },
+                { height: 22, cells: [{ v: 'Tên trại / Chủ trại', s: 6 }, { v: item.farmName || '', s: 6 }, { v: '', s: 6 }, { v: '', s: 6 }] },
+                { height: 22, cells: [{ v: 'Địa chỉ', s: 6 }, { v: item.address || '', s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 22, cells: [{ v: 'Ngày đánh giá', s: 6 }, { v: formatDisplayDate(item.date), s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 22, cells: [{ v: 'Số chuồng / Công nhân', s: 6 }, { v: item.barnWorkers || '', s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 22, cells: [{ v: 'Nguồn heo trại nái', s: 6 }, { v: item.pigSource || '', s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 10, cells: ['', '', '', ''] },
+                { height: 26, cells: [{ v: 'STT', s: 3 }, { v: 'Nội dung đánh giá dịch tễ', s: 3 }, { v: 'Kết quả', s: 3 }, { v: 'Điểm', s: 3 }] }
+            ];
+
+            CRITERIA_LIST.forEach(c => {
+                const val = (item.answers && item.answers[c.id]) ? item.answers[c.id] : '';
+                const pts = val ? getOptionPoints(c.id, val) : 0;
+                rows.push({
+                    height: 24,
+                    cells: [
+                        { v: c.id, s: 7 },
+                        { v: c.text, s: 5 },
+                        { v: val, s: 8 },
+                        { v: val ? `${fmtPts(pts)}/${fmtPts(c.maxPts)}` : `0/${fmtPts(c.maxPts)}`, s: 7 }
+                    ]
+                });
+            });
+
+            rows.push({
+                height: 25,
+                cells: [
+                    { v: '', s: 3 },
+                    { v: 'TỔNG ĐIỂM AN TOÀN SINH HỌC (THANG 100 ĐIỂM)', s: 3 },
+                    { v: sc.suggestedProposal, s: 3 },
+                    { v: `${fmtPts(sc.score)}/100`, s: 3 }
+                ]
+            });
+
+            const noteLines = String(item.notes || '').split('\n').length;
+            const noteHeight = Math.max(28, noteLines * 18 + 10);
+
+            const sec2Start = rows.length + 2;
+            rows.push(
+                { height: 10, cells: ['', '', '', ''] },
+                { height: 24, cells: [{ v: 'II. KẾT LUẬN, ĐỀ XUẤT & GHI CHÚ', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }] },
+                { height: 24, cells: [{ v: 'Tổng điểm & Xếp loại', s: 6 }, { v: `${fmtPts(sc.score)}/100 điểm (${sc.suggestedProposal}) — Quy định: ≥80đ Chuyển giống nội bộ | ≥60đ Bán khách hàng | <60đ Không chuyển giống`, s: 9 }, { v: '', s: 9 }, { v: '', s: 9 }] },
+                { height: 24, cells: [{ v: 'Kết luận đề xuất', s: 6 }, { v: item.proposal || '', s: 9 }, { v: '', s: 9 }, { v: '', s: 9 }] },
+                { height: noteHeight, cells: [{ v: 'Ghi chú thực địa', s: 6 }, { v: item.notes || '', s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 26, cells: [{ v: 'Ý kiến của kỹ sư', s: 6 }, { v: item.engineerOpinion || '', s: 5 }, { v: '', s: 5 }, { v: '', s: 5 }] },
+                { height: 24, cells: [{ v: 'Bộ phận chuyển giống (Người đánh giá)', s: 6 }, { v: item.evaluator || '', s: 6 }, { v: '', s: 6 }, { v: '', s: 6 }] }
+            );
+
+            const merges = [
+                'A1:D1', 'A2:D2', 'A3:D3',
+                'A5:D5', 'B6:D6', 'B7:D7', 'B8:D8', 'B9:D9', 'B10:D10',
+                `A${sec2Start}:D${sec2Start}`,
+                `B${sec2Start + 1}:D${sec2Start + 1}`,
+                `B${sec2Start + 2}:D${sec2Start + 2}`,
+                `B${sec2Start + 3}:D${sec2Start + 3}`,
+                `B${sec2Start + 4}:D${sec2Start + 4}`,
+                `B${sec2Start + 5}:D${sec2Start + 5}`
+            ];
+
+            const blob = createXlsxBlob('Phieu Danh Gia', rows, [8, 48, 24, 12], merges);
+            const filename = `Phieu_Danh_Gia_${sanitizeFileName(item.farmName)}_${item.date || getTodayStr()}.xlsx`;
+            exportFileSmart(
+                blob,
+                filename,
+                `Phiếu đánh giá dịch tễ - ${item.farmName}`,
+                `Đã xuất file Excel (.xlsx) trại "${item.farmName}"`
+            );
+        };
+
+        // ==========================================
+        // BỘ TẠO FILE PDF CHUẨN A4 DỌC (100% OFFLINE - THUẦN JS)
+        // ==========================================
+        function dataURLToUint8Array(dataURL) {
+            const base64 = dataURL.split(',')[1];
+            const binary = atob(base64);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        function createPdfFromCanvases(canvases) {
+            const encoder = new TextEncoder();
+            const chunks = [];
+            let byteOffset = 0;
+
+            const pushStr = (s) => {
+                const b = encoder.encode(s);
+                chunks.push(b);
+                byteOffset += b.length;
+            };
+            const pushBytes = (b) => {
+                chunks.push(b);
+                byteOffset += b.length;
+            };
+
+            const pageCount = canvases.length;
+            const totalObjs = 2 + pageCount * 3;
+            const offsets = new Array(totalObjs + 1).fill(0);
+
+            pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+            offsets[1] = byteOffset;
+            pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+            const kidsRefs = [];
+            for (let p = 0; p < pageCount; p++) {
+                kidsRefs.push(`${3 + p * 3} 0 R`);
+            }
+            offsets[2] = byteOffset;
+            pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsRefs.join(' ')}] /Count ${pageCount} >>\nendobj\n`);
+
+            for (let p = 0; p < pageCount; p++) {
+                const canvas = canvases[p];
+                const imgBytes = dataURLToUint8Array(canvas.toDataURL('image/jpeg', 0.90));
+                const pageObj = 3 + p * 3;
+                const imgObj = pageObj + 1;
+                const contentObj = pageObj + 2;
+
+                offsets[pageObj] = byteOffset;
+                pushStr(
+                    `${pageObj} 0 obj\n` +
+                    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] ` +
+                    `/Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\n` +
+                    `endobj\n`
+                );
+
+                offsets[imgObj] = byteOffset;
+                pushStr(
+                    `${imgObj} 0 obj\n` +
+                    `<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} ` +
+                    `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\n` +
+                    `stream\n`
+                );
+                pushBytes(imgBytes);
+                pushStr('\nendstream\nendobj\n');
+
+                const streamCmd = 'q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ\n';
+                offsets[contentObj] = byteOffset;
+                pushStr(
+                    `${contentObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`
+                );
+            }
+
+            const xrefOffset = byteOffset;
+            pushStr(`xref\n0 ${totalObjs + 1}\n`);
+            pushStr('0000000000 65535 f \n');
+            for (let i = 1; i <= totalObjs; i++) {
+                pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+            }
+            pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+            return new Blob(chunks, { type: 'application/pdf' });
+        }
+
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const rawLines = String(text == null ? '' : text).split(/\r?\n/);
+            const lines = [];
+            for (const raw of rawLines) {
+                if (!raw.trim()) {
+                    lines.push('');
+                    continue;
+                }
+                const words = raw.split(/\s+/);
+                let current = '';
+                for (const word of words) {
+                    const test = current ? `${current} ${word}` : word;
+                    if (ctx.measureText(test).width <= maxWidth) {
+                        current = test;
+                    } else {
+                        if (current) lines.push(current);
+                        current = word;
+                    }
+                }
+                if (current) lines.push(current);
+            }
+            return lines.length ? lines : [''];
+        }
+
+        window.exportSingleVerticalPDF = function(id) {
+            const item = evaluations.find(e => e.id === id);
+            if (!item) {
+                showToast('Không tìm thấy dữ liệu phiếu để xuất PDF', 'error');
+                return;
+            }
+
+            try {
+                const sc = computeEvaluationScore(item.answers);
+                const PAGE_W = 1240;
+                const PAGE_H = 1754;
+                const MX = 68;
+                const CW = PAGE_W - MX * 2;
+                const MAX_Y = PAGE_H - 76;
+                const FONT_FAM = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+
+                const pages = [];
+                let canvas, ctx, y;
+
+                function newPage() {
+                    canvas = document.createElement('canvas');
+                    canvas.width = PAGE_W;
+                    canvas.height = PAGE_H;
+                    ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+                    pages.push(canvas);
+                    y = 66;
+                }
+
+                const col1 = 68;
+                const col2 = 670;
+                const col3 = 250;
+                const col4 = CW - col1 - col2 - col3;
+
+                function drawTableHeader() {
+                    const h = 42;
+                    ctx.fillStyle = '#dcfce7';
+                    ctx.fillRect(MX, y, CW, h);
+                    ctx.strokeStyle = '#64748b';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(MX, y, CW, h);
+
+                    ctx.beginPath();
+                    ctx.moveTo(MX + col1, y);
+                    ctx.lineTo(MX + col1, y + h);
+                    ctx.moveTo(MX + col1 + col2, y);
+                    ctx.lineTo(MX + col1 + col2, y + h);
+                    ctx.moveTo(MX + col1 + col2 + col3, y);
+                    ctx.lineTo(MX + col1 + col2 + col3, y + h);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#14532d';
+                    ctx.font = `700 18px ${FONT_FAM}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('STT', MX + col1 / 2, y + h / 2);
+                    ctx.fillText('Nội dung đánh giá dịch tễ', MX + col1 + col2 / 2, y + h / 2);
+                    ctx.fillText('Kết quả', MX + col1 + col2 + col3 / 2, y + h / 2);
+                    ctx.fillText('Điểm', MX + col1 + col2 + col3 + col4 / 2, y + h / 2);
+
+                    y += h;
+                }
+
+                newPage();
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `700 20px ${FONT_FAM}`;
+                ctx.fillText('CÔNG TY CỔ PHẦN CHĂN NUÔI C.P VIỆT NAM - CHI NHÁNH NM3 TẠI HÀ NỘI', PAGE_W / 2, y);
+                y += 28;
+
+                ctx.fillStyle = '#14532d';
+                ctx.font = `700 19px ${FONT_FAM}`;
+                ctx.fillText('BỘ PHẬN DI TRUYỀN GIỐNG HEO C.P MIỀN BẮC', PAGE_W / 2, y);
+                y += 38;
+
+                ctx.fillStyle = '#15803d';
+                ctx.font = `800 26px ${FONT_FAM}`;
+                ctx.fillText('PHIẾU ĐÁNH GIÁ DỊCH TỄ TRẠI HẬU BỊ GIỐNG', PAGE_W / 2, y);
+                y += 40;
+
+                ctx.fillStyle = '#15803d';
+                ctx.fillRect(MX, y, CW, 3);
+                y += 16;
+
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(MX, y, CW, 34);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(MX, y, CW, 34);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `700 18px ${FONT_FAM}`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('I. THÔNG TIN CHUNG', MX + 12, y + 17);
+                y += 34;
+
+                const infoRows = [
+                    ['Tên trại / Chủ trại:', item.farmName || '—', 'Ngày đánh giá:', formatDisplayDate(item.date)],
+                    ['Địa chỉ:', item.address || '—', 'Số chuồng / CN:', item.barnWorkers || '—'],
+                    ['Nguồn heo trại nái:', item.pigSource || '—', 'Người đánh giá:', item.evaluator || '—']
+                ];
+
+                const halfW = CW / 2;
+                infoRows.forEach(r => {
+                    const rh = 36;
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(MX, y, halfW, rh);
+                    ctx.strokeRect(MX + halfW, y, halfW, rh);
+
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+
+                    ctx.font = `700 16px ${FONT_FAM}`;
+                    ctx.fillStyle = '#475569';
+                    ctx.fillText(r[0], MX + 10, y + rh / 2);
+                    ctx.fillText(r[2], MX + halfW + 10, y + rh / 2);
+
+                    ctx.font = `700 17px ${FONT_FAM}`;
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillText(String(r[1]).slice(0, 36), MX + 168, y + rh / 2);
+                    ctx.fillText(String(r[3]).slice(0, 32), MX + halfW + 158, y + rh / 2);
+
+                    y += rh;
+                });
+
+                y += 16;
+                drawTableHeader();
+
+                CRITERIA_LIST.forEach((c, idx) => {
+                    const ans = (item.answers && item.answers[c.id]) ? item.answers[c.id] : '—';
+                    const pts = ans !== '—' ? getOptionPoints(c.id, ans) : 0;
+                    ctx.font = `400 17px ${FONT_FAM}`;
+                    const qLines = wrapCanvasText(ctx, c.text, col2 - 22);
+                    const rowH = Math.max(36, qLines.length * 22 + 14);
+
+                    if (y + rowH > MAX_Y) {
+                        newPage();
+                        drawTableHeader();
+                    }
+
+                    if (idx % 2 === 1) {
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.fillRect(MX, y, CW, rowH);
+                    }
+
+                    ctx.strokeStyle = '#94a3b8';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(MX, y, CW, rowH);
+                    ctx.beginPath();
+                    ctx.moveTo(MX + col1, y);
+                    ctx.lineTo(MX + col1, y + rowH);
+                    ctx.moveTo(MX + col1 + col2, y);
+                    ctx.lineTo(MX + col1 + col2, y + rowH);
+                    ctx.moveTo(MX + col1 + col2 + col3, y);
+                    ctx.lineTo(MX + col1 + col2 + col3, y + rowH);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#334155';
+                    ctx.font = `700 16px ${FONT_FAM}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(c.id), MX + col1 / 2, y + rowH / 2);
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = `400 17px ${FONT_FAM}`;
+                    ctx.textAlign = 'left';
+                    const startTextY = y + (rowH - (qLines.length - 1) * 22) / 2;
+                    qLines.forEach((ln, li) => {
+                        ctx.fillText(ln, MX + col1 + 11, startTextY + li * 22);
+                    });
+
+                    ctx.fillStyle = ans === '—' ? '#94a3b8' : '#14532d';
+                    ctx.font = `700 17px ${FONT_FAM}`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(ans, MX + col1 + col2 + col3 / 2, y + rowH / 2);
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = `700 16px ${FONT_FAM}`;
+                    ctx.fillText(`${fmtPts(pts)}/${fmtPts(c.maxPts)}`, MX + col1 + col2 + col3 + col4 / 2, y + rowH / 2);
+
+                    y += rowH;
+                });
+
+                ctx.font = `400 17px ${FONT_FAM}`;
+                const noteLines = wrapCanvasText(ctx, item.notes || 'Không có ghi chú', CW - 28);
+                const opinionLines = wrapCanvasText(ctx, item.engineerOpinion || '—', CW - 28);
+                const summaryNeededH = 38 + 56 + (noteLines.length * 24 + 44) + (opinionLines.length * 24 + 44) + 120;
+
+                if (y + summaryNeededH > MAX_Y) {
+                    newPage();
+                } else {
+                    y += 18;
+                }
+
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(MX, y, CW, 36);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(MX, y, CW, 36);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `700 18px ${FONT_FAM}`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('II. TỔNG ĐIỂM, KẾT LUẬN ĐỀ XUẤT & GHI CHÚ THỰC ĐỊA', MX + 12, y + 18);
+                y += 46;
+
+                let propBg = '#dcfce7', propBorder = '#15803d', propColor = '#14532d';
+                if (item.proposal === 'Bán khách hàng') {
+                    propBg = '#fef3c7'; propBorder = '#d97706'; propColor = '#92400e';
+                } else if (item.proposal === 'Không chuyển giống') {
+                    propBg = '#fee2e2'; propBorder = '#dc2626'; propColor = '#991b1b';
+                }
+
+                ctx.fillStyle = propBg;
+                ctx.fillRect(MX, y, CW, 50);
+                ctx.strokeStyle = propBorder;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(MX, y, CW, 50);
+
+                ctx.fillStyle = propColor;
+                ctx.font = `800 19px ${FONT_FAM}`;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`ĐIỂM: ${fmtPts(sc.score)}/100 Đ  |  ĐỀ XUẤT: ${(item.proposal || 'CHƯA KẾT LUẬN').toUpperCase()}`, MX + 16, y + 25);
+                y += 60;
+
+                const noteBoxH = noteLines.length * 24 + 42;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(MX, y, CW, noteBoxH);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(MX, y, CW, noteBoxH);
+
+                ctx.fillStyle = '#334155';
+                ctx.font = `700 17px ${FONT_FAM}`;
+                ctx.textBaseline = 'top';
+                ctx.fillText('Ghi chú thực địa:', MX + 14, y + 10);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `400 17px ${FONT_FAM}`;
+                noteLines.forEach((ln, idx) => {
+                    ctx.fillText(ln, MX + 14, y + 36 + idx * 24);
+                });
+                y += noteBoxH + 14;
+
+                const opBoxH = opinionLines.length * 24 + 42;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(MX, y, CW, opBoxH);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.2;
+                ctx.strokeRect(MX, y, CW, opBoxH);
+
+                ctx.fillStyle = '#334155';
+                ctx.font = `700 17px ${FONT_FAM}`;
+                ctx.fillText('Ý kiến của kỹ sư:', MX + 14, y + 10);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `400 17px ${FONT_FAM}`;
+                opinionLines.forEach((ln, idx) => {
+                    ctx.fillText(ln, MX + 14, y + 36 + idx * 24);
+                });
+                y += opBoxH + 30;
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0f172a';
+                ctx.font = `700 18px ${FONT_FAM}`;
+                ctx.fillText('Kỹ sư trại', MX + CW * 0.25, y);
+                ctx.fillText('Bộ phận chuyển giống', MX + CW * 0.75, y);
+
+                ctx.font = `400 15px ${FONT_FAM}`;
+                ctx.fillStyle = '#64748b';
+                ctx.fillText('(Ký và ghi rõ họ tên)', MX + CW * 0.25, y + 24);
+                ctx.fillText('(Ký và ghi rõ họ tên)', MX + CW * 0.75, y + 24);
+
+                if (item.evaluator) {
+                    ctx.font = `700 18px ${FONT_FAM}`;
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fillText(item.evaluator, MX + CW * 0.75, y + 86);
+                }
+
+                pages.forEach((pg, idx) => {
+                    const pCtx = pg.getContext('2d');
+                    pCtx.fillStyle = '#64748b';
+                    pCtx.font = `400 14px ${FONT_FAM}`;
+                    pCtx.textAlign = 'right';
+                    pCtx.textBaseline = 'bottom';
+                    pCtx.fillText(`Trang ${idx + 1} / ${pages.length}`, PAGE_W - MX, PAGE_H - 32);
+
+                    pCtx.textAlign = 'left';
+                    pCtx.fillText(`Phiếu đánh giá dịch tễ - ${item.farmName || ''} (${fmtPts(sc.score)}/100đ)`, MX, PAGE_H - 32);
+                });
+
+                const pdfBlob = createPdfFromCanvases(pages);
+                const filename = `Phieu_Danh_Gia_${sanitizeFileName(item.farmName)}_${item.date || getTodayStr()}.pdf`;
+                exportFileSmart(
+                    pdfBlob,
+                    filename,
+                    `Phiếu đánh giá dịch tễ (PDF) - ${item.farmName}`,
+                    `Đã xuất file PDF (.pdf) trại "${item.farmName}"`
+                );
+            } catch (err) {
+                console.error(err);
+                showToast('Có lỗi khi tạo file PDF, vui lòng thử lại', 'error');
+            }
+        };
+
+        document.getElementById('export-single-xls-btn').addEventListener('click', () => {
+            const id = document.getElementById('report-farm-select').value;
+            if (!id) {
+                showToast('Vui lòng chọn một trại để xuất phiếu', 'error');
+                return;
+            }
+            exportSingleVerticalExcel(id);
+        });
+
+        document.getElementById('export-single-pdf-btn').addEventListener('click', () => {
+            const id = document.getElementById('report-farm-select').value;
+            if (!id) {
+                showToast('Vui lòng chọn một trại để xuất PDF', 'error');
+                return;
+            }
+            exportSingleVerticalPDF(id);
+        });
+
+        document.getElementById('report-farm-select').addEventListener('change', renderVerticalPreview);
+
+        // ==========================================
+        // SỰ KIỆN & KHỞI CHẠY
+        // ==========================================
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderList();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderList();
+            });
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Sự kiện Modal Cài đặt Đồng bộ SharePoint / Cloud
+        const syncModal = document.getElementById('sync-modal');
+        document.getElementById('sync-status-btn').addEventListener('click', () => {
+            const url = getSyncUrl();
+            const provider = getSyncProvider(url);
+            const pendingCount = evaluations.filter(e => !e.synced).length;
+            document.getElementById('sheet-url-input').value = url;
+            document.getElementById('sync-modal-status').textContent = url
+                ? `Trạng thái: Đang kết nối ${provider === 'google' ? 'Google Sheets' : 'SharePoint (Power Automate)'}${pendingCount > 0 ? ` • Còn ${pendingCount} phiếu chờ đẩy` : ' • Đã đồng bộ đủ'}.`
+                : 'Trạng thái: Đang chạy Offline trên điện thoại (bạn vẫn có thể xuất Excel/PDF gửi lên thư mục SharePoint qua OneDrive/Teams).';
+            syncModal.classList.add('open');
+        });
+
+        document.getElementById('close-sync-modal-btn').addEventListener('click', () => {
+            syncModal.classList.remove('open');
+        });
+
+        syncModal.addEventListener('click', (e) => {
+            if (e.target === syncModal) syncModal.classList.remove('open');
+        });
+
+        document.getElementById('save-sync-url-btn').addEventListener('click', async () => {
+            const val = document.getElementById('sheet-url-input').value.trim();
+            if (!val || !val.startsWith('https://')) {
+                showToast('Link kết nối phải bắt đầu bằng https://...', 'error');
+                return;
+            }
+            localStorage.setItem(SYNC_URL_STORAGE_KEY, val);
+            syncModal.classList.remove('open');
+            updateSyncUI('online');
+            renderList();
+            if (getSyncProvider(val) === 'google') {
+                await syncFromCloud(false);
+            } else {
+                showToast('Đã lưu kết nối SharePoint! Các phiếu lưu mới sẽ tự đẩy lên SharePoint.');
+            }
+        });
+
+        document.getElementById('push-all-sync-btn').addEventListener('click', async () => {
+            const val = document.getElementById('sheet-url-input').value.trim();
+            if (val && val.startsWith('https://')) {
+                localStorage.setItem(SYNC_URL_STORAGE_KEY, val);
+            }
+            syncModal.classList.remove('open');
+            await pushPendingToCloud(false);
+        });
+
+        document.getElementById('clear-sync-url-btn').addEventListener('click', () => {
+            localStorage.setItem(SYNC_URL_STORAGE_KEY, '');
+            syncModal.classList.remove('open');
+            updateSyncUI('offline');
+            renderList();
+            showToast('Đã chuyển sang chế độ Offline trên máy');
+        });
+
+        document.getElementById('sync-refresh-btn').addEventListener('click', () => {
+            syncFromCloud(false);
+        });
+
+        // Khởi tạo ứng dụng
+        buildCriteriaUI();
+        loadData();
+        resetForm();
+        renderList();
+        updateSyncUI('online');
+        if (getSyncUrl() && getSyncProvider(getSyncUrl()) === 'google') {
+            syncFromCloud(true);
+        }
+    </script>
+</body>
+</html>
