@@ -1,0 +1,137 @@
+name: Build iOS IPA - Danh Gia Dich Te (SharePoint + 100 Diem ATSH)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'danh_gia_dich_te.html'
+      - 'index.html'
+      - 'www/index.html'
+      - '.github/workflows/build_dich_te_ipa.yml'
+
+jobs:
+  build_dich_te_ipa:
+    name: Dong goi DanhGiaDichTe_CP.ipa tren macOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Tai ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Thiet lap Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Chuan bi thu muc web (www/index.html)
+        run: |
+          mkdir -p www
+          if [ -f "danh_gia_dich_te.html" ]; then
+            cp danh_gia_dich_te.html www/index.html
+            echo "Da chep danh_gia_dich_te.html (ban SharePoint + 100 diem ATSH) -> www/index.html"
+          elif [ -f "www/index.html" ]; then
+            echo "Da tim thay www/index.html"
+          elif [ -f "index.html" ]; then
+            cp index.html www/index.html
+            echo "Da chep index.html -> www/index.html"
+          else
+            echo "LOI: Khong tim thay file danh_gia_dich_te.html trong kho GitHub!"
+            exit 1
+          fi
+
+      - name: Khoi tao cau hinh Capacitor cho iOS
+        run: |
+          cat << 'EOF' > package.json
+          {
+            "name": "danh-gia-dich-te-cp",
+            "version": "1.1.0",
+            "description": "App Danh Gia Dich Te Trai Hau Bi (100 diem ATSH + SharePoint) - C.P Viet Nam",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.2.0",
+              "@capacitor/ios": "^6.2.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.2.0"
+            }
+          }
+          EOF
+
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.cpvietnam.danhgiadichte",
+            "appName": "Dich Te CP",
+            "webDir": "www",
+            "ios": {
+              "contentInset": "automatic"
+            }
+          }
+          EOF
+
+          npm install --no-audit --no-fund
+
+      - name: Tao du an iOS (Xcode) va cai Pods
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Dịch Tễ C.P'" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 'Dịch Tễ C.P'" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" "$PLIST" || true
+
+          if [ -f "ios/App/Podfile" ]; then
+            cd ios/App
+            pod install
+          fi
+
+      - name: Bien dich ung dung iOS (.app) bang Xcode
+        run: |
+          cd ios/App
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          else
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              build
+          fi
+
+      - name: Dong goi thanh file DanhGiaDichTe_CP.ipa
+        run: |
+          APP_PATH="ios/App/build/Build/Products/Release-iphoneos/App.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "LOI: Khong tim thay file App.app sau khi bien dich!"
+            exit 1
+          fi
+          mkdir -p output/Payload
+          cp -R "$APP_PATH" output/Payload/
+          cd output
+          zip -r -y DanhGiaDichTe_CP.ipa Payload
+          ls -lh DanhGiaDichTe_CP.ipa
+
+      - name: Tai len file DanhGiaDichTe_CP.ipa de download
+        uses: actions/upload-artifact@v4
+        with:
+          name: DanhGiaDichTe-iPhone-IPA
+          path: output/DanhGiaDichTe_CP.ipa
+          retention-days: 30
